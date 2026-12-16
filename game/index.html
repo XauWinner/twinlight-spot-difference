@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p id="brand-sub">spot the difference</p>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="hud-chip" id="hud-scene"><span class="hud-label">Scene</span><strong id="hud-scene-name">—</strong></div>
+      <div class="hud-chip hud-big" id="hud-left-chip"><span class="hud-label">Left to find</span><strong id="hud-left">10</strong></div>
+      <div class="hud-chip" id="hud-timer-chip"><span class="hud-label">Time</span><strong id="hud-timer">4:00</strong>
+        <span id="timer-bar"><span id="timer-fill"></span></span></div>
+      <div class="hud-chip"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+      <div class="hud-chip" id="hud-streak-chip"><span class="hud-label">Streak</span><strong id="hud-streak">×0</strong></div>
+      <div class="hud-chip"><span class="hud-label">Coins</span><strong id="hud-coins">0</strong></div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-sound" class="ghost-btn" type="button">Sound on</button>
+      <button id="btn-menu" class="ghost-btn" type="button" hidden>Scene map</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="screen-menu">
+      <div id="menu-hero">
+        <h2 id="menu-title">Two pictures. A handful of lies.</h2>
+        <p id="menu-copy"></p>
+        <div id="mode-row" role="group" aria-label="Game mode"></div>
+        <div id="menu-stats"></div>
+      </div>
+      <div id="scene-grid" aria-label="Choose a scene"></div>
+      <div id="menu-bottom">
+        <section id="stamp-book" aria-label="Stamp book"></section>
+        <section id="shop" aria-label="Shop"></section>
+      </div>
+      <p id="controls-line">Mouse or touch to mark · Arrows/WASD + Enter to hunt by keyboard ·
+        H hint · Z magnifier · Esc pause. A wrong mark costs 40 points and 5 seconds.</p>
+    </section>
+
+    <section id="screen-play" hidden>
+      <div id="panels">
+        <figure class="panel-card">
+          <figcaption><span class="panel-tag">Original</span><span class="panel-note">study me</span></figcaption>
+          <canvas id="canvas-left" width="600" height="480"></canvas>
+        </figure>
+        <div id="versus-badge" aria-hidden="true">vs</div>
+        <figure class="panel-card">
+          <figcaption><span class="panel-tag tag-alt">Twin</span><span class="panel-note">something changed…</span></figcaption>
+          <canvas id="canvas-right" width="600" height="480"></canvas>
+        </figure>
+      </div>
+      <div id="play-controls">
+        <button id="btn-hint" class="action-btn hint-btn" type="button">Hint</button>
+        <button id="btn-lens" class="action-btn" type="button">Magnifier: off (Z)</button>
+        <button id="btn-restart" class="action-btn" type="button">Restart scene</button>
+        <button id="btn-pause" class="action-btn" type="button">Pause</button>
+        <p id="play-message" role="status"></p>
+      </div>
+      <div id="found-strip" aria-label="Differences found"></div>
+    </section>
+
+    <section id="overlay" hidden>
+      <div id="overlay-card"></div>
+    </section>
+  </main>
+</div>
+<script type="module" src="js/main-game.js"></script>
+</body>
+</html>
